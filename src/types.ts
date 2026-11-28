@@ -42,6 +42,7 @@ export interface UserProfile {
 export interface SampleAccountPreset {
   id: string;
   fullName: string;
+  description?: string;
   username?: string;
   email?: string;
   farmName: string;
@@ -117,7 +118,10 @@ export interface ThreatAlert {
 export interface HourlyForecast {
   time: string;
   temperature: number;
+  temp: number;
   condition: string;
+  windSpeed: number;
+  rainProb: number;
 }
 
 export interface WeatherReport {

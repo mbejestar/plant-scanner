@@ -14,26 +14,26 @@ export const SA_PROVINCES: SouthAfricanProvince[] = [
 ];
 
 export const COMMON_CROPS = [
-  'White Maize (Mahlako / Mmidi)',
-  'Yellow Maize',
-  'Tomatoes',
-  'Spinach',
-  'Cabbage',
-  'Potatoes',
-  'Sunflower',
-  'Citrus',
-  'Sugarcane',
-  'Wheat',
+  { name: 'White Maize (Mahlako / Mmidi)', category: 'Field crop' },
+  { name: 'Yellow Maize', category: 'Field crop' },
+  { name: 'Tomatoes', category: 'Vegetable' },
+  { name: 'Spinach', category: 'Vegetable' },
+  { name: 'Cabbage', category: 'Vegetable' },
+  { name: 'Potatoes', category: 'Tuber' },
+  { name: 'Sunflower', category: 'Oilseed' },
+  { name: 'Citrus', category: 'Fruit' },
+  { name: 'Sugarcane', category: 'Cash crop' },
+  { name: 'Wheat', category: 'Field crop' },
 ];
 
 export const COMMON_LIVESTOCK = [
-  'Bonsmara / Nguni / Brahman Cattle',
-  'Dairy Cattle',
-  'Sheep',
-  'Goats',
-  'Backyard Chickens',
-  'Commercial Poultry',
-  'Pigs',
+  { name: 'Bonsmara / Nguni / Brahman Cattle', type: 'Cattle' },
+  { name: 'Dairy Cattle', type: 'Cattle' },
+  { name: 'Sheep', type: 'Small stock' },
+  { name: 'Goats', type: 'Small stock' },
+  { name: 'Backyard Chickens', type: 'Poultry' },
+  { name: 'Commercial Poultry', type: 'Poultry' },
+  { name: 'Pigs', type: 'Livestock' },
 ];
 
 export interface DemoSampleCase {
