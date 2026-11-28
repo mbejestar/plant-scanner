@@ -7,8 +7,6 @@ import {
   RefreshCw,
   CloudSun,
   Check,
-  ExternalLink,
-  Cpu,
   PhoneCall,
 } from 'lucide-react';
 import { SouthAfricanProvince, CropScreeningResult, AppLanguage } from '../types';
@@ -21,16 +19,12 @@ interface CropScreeningProps {
   lowDataMode: boolean;
 }
 
-const STREAMLIT_ML_APP_URL = 'https://agriguardml-auhxxucfaahyr9fqbdd7sj.streamlit.app/';
-const STREAMLIT_ML_EMBED_URL = `${STREAMLIT_ML_APP_URL}?embed=true`;
-
 export const CropScreening: React.FC<CropScreeningProps> = ({
   province,
   language,
   lowDataMode,
 }) => {
   const t = TRANSLATIONS[language];
-  const [cameraMode, setCameraMode] = useState<'ml-scanner' | 'ai-advisor'>('ml-scanner');
 
   // Camera & Symptom Screening state
   const [cropType, setCropType] = useState('White Maize (Mahlako / Mmidi)');
@@ -140,84 +134,17 @@ Referral: ${result.referralGuidance.institution} (${result.referralGuidance.emer
     <div className="space-y-5">
       {/* Camera Mode Switcher */}
       <div className="bg-white p-3 rounded-2xl border border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 p-1 bg-stone-100 rounded-xl">
-          <button
-            type="button"
-            onClick={() => setCameraMode('ml-scanner')}
-            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
-              cameraMode === 'ml-scanner'
-                ? 'bg-emerald-900 text-white shadow-xs'
-                : 'text-stone-700 hover:text-stone-900'
-            }`}
-          >
-            <Cpu className="w-4 h-4" />
-            <span>{t.crop.mlScannerMode}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCameraMode('ai-advisor')}
-            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
-              cameraMode === 'ai-advisor'
-                ? 'bg-emerald-900 text-white shadow-xs'
-                : 'text-stone-700 hover:text-stone-900'
-            }`}
-          >
-            <Camera className="w-4 h-4" />
-            <span>{t.crop.cameraGuideMode}</span>
-          </button>
+        <div className="flex items-center gap-2">
+          <Camera className="w-4 h-4 text-emerald-800" />
+          <span className="text-xs font-semibold text-stone-700">{t.crop.cameraGuideMode}</span>
         </div>
-
-        {cameraMode === 'ml-scanner' ? (
-          <a
-            href={STREAMLIT_ML_APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-900 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
-          >
-            <span>{t.crop.openNewTab}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        ) : (
-          <span className="text-xs text-stone-500 px-1">
-            {t.auth.provinceLabel}: <strong className="text-stone-800">{province}</strong>
-          </span>
-        )}
+        <span className="text-xs text-stone-500 px-1">
+          {t.auth.provinceLabel}: <strong className="text-stone-800">{province}</strong>
+        </span>
       </div>
 
-      {/* Mode 1: Embedded Live Streamlit ML Leaf Disease Scanner */}
-      {cameraMode === 'ml-scanner' && (
-        <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
-          <div className="px-5 py-3.5 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-stone-50">
-            <div>
-              <h2 className="text-sm sm:text-base font-bold text-stone-900">
-                {t.crop.scannerTitle}
-              </h2>
-              <p className="text-xs text-stone-600">
-                {t.crop.scannerDesc}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setCameraMode('ai-advisor')}
-              className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 self-start sm:self-center cursor-pointer"
-            >
-              {t.crop.needTreatmentLink}
-            </button>
-          </div>
+      <>
 
-          <iframe
-            src={STREAMLIT_ML_EMBED_URL}
-            title="AgriGuard Plant Disease Scanner"
-            allow="camera; microphone; clipboard-read; clipboard-write"
-            className="w-full h-[680px] sm:h-[720px] border-0 bg-white"
-          />
-        </div>
-      )}
-
-      {/* Mode 2: Native Camera Photo Upload & Agronomic Treatment Screening */}
-      {cameraMode === 'ai-advisor' && (
-        <>
           <form
             onSubmit={handleAnalyze}
             className="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs space-y-5"
@@ -465,7 +392,6 @@ Referral: ${result.referralGuidance.institution} (${result.referralGuidance.emer
             </div>
           )}
         </>
-      )}
     </div>
   );
 };

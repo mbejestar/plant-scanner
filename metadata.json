@@ -1,8 +1,5 @@
 {
-  "name": "Remix AgriGuard SA",
+  "name": "AgriGuard SA",
   "description": "Mobile-first decision-support platform for South African farmers: crop disease screening, livestock triage, regional threat alerts, official veterinary escalations, and community knowledge exchange.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "requestFramePermissions": []
 }

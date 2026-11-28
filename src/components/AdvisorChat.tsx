@@ -209,7 +209,7 @@ export const AdvisorChat: React.FC<AdvisorChatProps> = ({
           {isLoading && (
             <div className="flex items-center gap-2 text-stone-500 text-xs italic p-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin text-emerald-700" />
-              <span>AgriGuard Advisor is analyzing your question...</span>
+              <span>AgriGuard is preparing guidance...</span>
             </div>
           )}
 

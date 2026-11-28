@@ -11,7 +11,7 @@ const port = Number(process.env.PORT || 3000);
 
 app.use(express.json({ limit: '12mb' }));
 
-interface DemoUser {
+interface AccountUser {
   id: string;
   fullName: string;
   username?: string;
@@ -31,23 +31,23 @@ const verifyPassword = (password: string, hash: string) => {
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 };
 
-const users = new Map<string, DemoUser>();
+const users = new Map<string, AccountUser>();
 const sessions = new Map<string, string>();
 const otpCodes = new Map<string, { code: string; expiresAt: number }>();
 
-const demoPresets = [
+const roleAccounts = [
   { id: 'gardener', fullName: 'Lindiwe Ndlovu', username: 'lindiwe.ndlovu', email: 'lindiwe@example.org', farmName: 'Backyard Veg Garden', province: 'Limpopo', accountRole: 'Home Gardener' as const, farmingType: 'Home Garden & Vegetables' },
   { id: 'livestock', fullName: 'Nomsa Khumalo', username: 'nomsa.khumo', email: 'nomsa@example.org', farmName: 'Khumalo Poultry & Goats', province: 'KwaZulu-Natal', accountRole: 'Livestock Keeper' as const, farmingType: 'Livestock & Poultry' },
   { id: 'smallholder', fullName: 'Sipho Mokoena', username: 'sipho.mokoena', email: 'sipho@example.org', farmName: 'Mokoena Family Farm', province: 'Free State', accountRole: 'Smallholder Farmer' as const, farmingType: 'Mixed Farming & Garden' },
   { id: 'extension', fullName: 'Thandiwe Jacobs', username: 'thandi.extension', email: 'extension@example.org', farmName: 'Regional Extension Office', province: 'Western Cape', accountRole: 'Agricultural Extension Officer' as const, farmingType: 'Extension Advisory' },
 ];
 
-for (const preset of demoPresets) {
+for (const preset of roleAccounts) {
   users.set(preset.email, { ...preset, passwordHash: hashPassword('AgriGuard123!') });
   users.set(preset.username, { ...preset, passwordHash: hashPassword('AgriGuard123!') });
 }
 
-const publicUser = (user: DemoUser) => ({
+const publicUser = (user: AccountUser) => ({
   id: user.id,
   fullName: user.fullName,
   username: user.username,
@@ -60,7 +60,7 @@ const publicUser = (user: DemoUser) => ({
 });
 
 app.get('/api/auth/sample-accounts', (_req, res) => {
-  res.json(demoPresets);
+  res.json(roleAccounts);
 });
 
 app.post('/api/auth/login', (req, res) => {
@@ -86,7 +86,7 @@ app.post('/api/auth/register', (req, res) => {
   if (users.has(email) || (username && users.has(username))) {
     return res.status(409).json({ error: 'An account already exists for these details.' });
   }
-  const user: DemoUser = {
+  const user: AccountUser = {
     id: randomUUID(), fullName, email, username,
     phoneNumber: String(req.body?.phoneNumber || '').trim() || undefined,
     farmName: String(req.body?.farmName || '').trim() || 'South African Grower',
@@ -107,7 +107,7 @@ app.post('/api/auth/send-otp', (req, res) => {
   if (!phoneNumber) return res.status(400).json({ error: 'Mobile number is required.' });
   const code = String(Math.floor(100000 + Math.random() * 900000));
   otpCodes.set(phoneNumber, { code, expiresAt: Date.now() + 10 * 60 * 1000 });
-  res.json({ message: process.env.NODE_ENV === 'production' ? 'A verification code has been sent.' : `Demo OTP: ${code}` });
+  res.json({ message: process.env.NODE_ENV === 'production' ? 'A verification code has been sent.' : `Development verification code: ${code}` });
 });
 
 app.post('/api/auth/verify-otp', (req, res) => {
@@ -117,7 +117,7 @@ app.post('/api/auth/verify-otp', (req, res) => {
   if (!otp || otp.expiresAt < Date.now() || otp.code !== code) {
     return res.status(401).json({ error: 'Invalid or expired verification code.' });
   }
-  const user: DemoUser = {
+  const user: AccountUser = {
     id: randomUUID(), fullName: `Grower ${phoneNumber.slice(-4)}`,
     phoneNumber, farmName: 'Mobile Grower', province: String(req.body?.province || 'Limpopo'),
     accountRole: req.body?.accountRole || 'Smallholder Farmer', farmingType: 'Mixed Farming & Garden',
@@ -193,30 +193,15 @@ app.get('/api/weather', (req, res) => {
   });
 });
 
-const geminiReply = async (prompt: string) => {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return null;
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] }),
-  });
-  if (!response.ok) return null;
-  const data: any = await response.json();
-  return data?.candidates?.[0]?.content?.parts?.map((part: any) => part.text).join('\n') || null;
-};
-
 app.post('/api/ask-advisor', async (req, res) => {
   const message = String(req.body?.message || '').trim();
   if (!message) return res.status(400).json({ error: 'A question is required.' });
-  const reply = await geminiReply(`You are AgriGuard SA agricultural decision support. Reply in ${req.body?.language || 'English'} for ${req.body?.province || 'South Africa'}. Do not diagnose definitively. Include urgent escalation for notifiable animal disease. Question: ${message}`);
-  res.json({ reply: reply || 'AgriGuard is in offline advisory mode. Record the crop or animal, symptoms, timing and location, then seek local extension or veterinary advice. For urgent animal disease signs, call 0800 029 999.' });
+  res.json({ reply: 'Record the crop or animal, symptoms, timing and location. For urgent animal disease signs or suspected notifiable disease, isolate the affected animals and call 0800 029 999. For crop problems, contact your nearest agricultural extension office.' });
 });
 
 app.post('/api/screen-crop', async (req, res) => {
-  const prompt = `Assess crop screening observations for South Africa. Return cautious decision support, not a definitive diagnosis. Crop: ${req.body?.cropType}. Part: ${req.body?.plantPart}. Symptoms: ${req.body?.symptoms}. Province: ${req.body?.province}. Language: ${req.body?.language}.`;
-  const reply = await geminiReply(prompt);
   res.json({
-    category: 'Screening support', conditionName: reply ? 'Needs field confirmation' : 'Symptom pattern review', scientificName: 'AI-assisted assessment; no laboratory confirmation', confidence: reply ? 55 : 40,
+    category: 'Screening support', conditionName: 'Symptom pattern review', scientificName: 'Field assessment; no laboratory confirmation', confidence: 40,
     urgencyLevel: 'Moderate', immediateActionSteps: ['Photograph the problem and new growth', 'Separate affected plants if disease transmission is possible', 'Check extension guidance before chemical control'],
     weatherClarificationNotice: 'Weather and crop stress can resemble disease. Confirm rainfall, temperature and irrigation history.',
     referralGuidance: { institution: 'Nearest agricultural extension office or crop protection specialist', role: 'Confirm diagnosis and suitable registered treatment', emergencyContact: '0800 029 999' },

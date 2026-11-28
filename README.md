@@ -19,11 +19,8 @@ Open `http://localhost:3000`.
 
 ## Environment
 
-- `GEMINI_API_KEY`: optional Gemini API key used by the adviser and crop endpoints.
 - `VITE_GOOGLE_MAPS_API_KEY`: optional Google Maps browser key.
 - `PORT`: server port; defaults to `3000`.
-
-Without a Gemini key, the server returns explicit offline fallback guidance rather than failing at startup.
 
 ## Commands
 
@@ -36,16 +33,16 @@ npm run start
 
 The development server serves Vite and the `/api/*` routes together. `npm run start` expects a production build in `dist/`.
 
-## Current prototype boundaries
+## Development boundaries
 
 - Authentication and community data are in-memory and reset when the server restarts.
-- OTP delivery is demo-mode unless an SMS provider is integrated.
+- OTP delivery requires an SMS provider before production use.
 - Screening and triage outputs are decision support, not laboratory or veterinary diagnosis.
 - Weather and threat values must be replaced with verified live feeds before production use.
 
-## Sample accounts
+## Role accounts
 
-For prototype sign-in, use any sample account from the account modal with password:
+Use any role account from the account modal with password:
 
 ```text
 AgriGuard123!

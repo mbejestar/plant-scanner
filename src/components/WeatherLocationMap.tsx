@@ -81,13 +81,13 @@ const FarmMapContent: React.FC<FarmMapContentProps> = ({
     <GoogleMap
       {...cameraProps}
       onCameraChanged={onCameraChange}
-      mapId="DEMO_MAP_ID"
+      mapId="AGRIGUARD_MAP"
       mapTypeId="hybrid"
       mapTypeControl={true}
       streetViewControl={false}
       fullscreenControl={true}
       gestureHandling="greedy"
-      internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+      internalUsageAttributionIds={[]}
       style={{ width: '100%', height: '460px' }}
     >
       {/* Active farm / GPS marker */}

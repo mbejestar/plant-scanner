@@ -15,7 +15,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { SouthAfricanProvince, LivestockTriageResult, AppLanguage } from '../types';
-import { COMMON_LIVESTOCK, DEMO_SAMPLE_CASES, STATE_VET_CONTACTS } from '../data/saAgriData';
+import { COMMON_LIVESTOCK, SAMPLE_CASES, STATE_VET_CONTACTS } from '../data/saAgriData';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface LivestockTriageProps {
@@ -64,7 +64,7 @@ export const LivestockTriage: React.FC<LivestockTriageProps> = ({
   };
 
   const handleSelectSample = (sampleId: string) => {
-    const sample = DEMO_SAMPLE_CASES.find((s) => s.id === sampleId);
+    const sample = SAMPLE_CASES.find((s) => s.id === sampleId);
     if (!sample) return;
     setSpecies(sample.cropOrAnimal);
     setSymptoms(sample.plantPartOrSymptoms);
@@ -142,7 +142,7 @@ export const LivestockTriage: React.FC<LivestockTriageProps> = ({
     }
   };
 
-  const livestockSamples = DEMO_SAMPLE_CASES.filter((s) => s.type === 'livestock');
+  const livestockSamples = SAMPLE_CASES.filter((s) => s.type === 'livestock');
   const matchedStateVet = STATE_VET_CONTACTS.find((v) => v.province === province) || STATE_VET_CONTACTS[0];
 
   return (

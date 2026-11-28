@@ -36,7 +36,7 @@ export const COMMON_LIVESTOCK = [
   { name: 'Pigs', type: 'Livestock' },
 ];
 
-export interface DemoSampleCase {
+export interface SampleCase {
   id: string;
   type: 'crop' | 'livestock';
   title: string;
@@ -44,7 +44,7 @@ export interface DemoSampleCase {
   plantPartOrSymptoms: string;
 }
 
-export const DEMO_SAMPLE_CASES: DemoSampleCase[] = [
+export const SAMPLE_CASES: SampleCase[] = [
   { id: 'crop-maize', type: 'crop', title: 'Maize whorl damage', cropOrAnimal: 'White Maize', plantPartOrSymptoms: 'Leaves and whorl, irregular holes and frass' },
   { id: 'crop-tomato', type: 'crop', title: 'Tomato leaf spotting', cropOrAnimal: 'Tomatoes', plantPartOrSymptoms: 'Yellow halos and brown leaf spots' },
   { id: 'livestock-mouth', type: 'livestock', title: 'Possible oral lesions', cropOrAnimal: 'Cattle', plantPartOrSymptoms: 'Foamy mouth salivation, blisters or ulcers on tongue/hooves' },
