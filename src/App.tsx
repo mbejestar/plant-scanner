@@ -289,10 +289,12 @@ export default function App() {
       </footer>
 
       {/* Role-Aware Mobile Sticky Bottom Bar */}
-      <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5 flex items-center justify-around text-[10px]">
+      <nav aria-label="Mobile navigation" className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5 flex items-center justify-around text-[10px]">
         {allowedTabs.includes('crop') && (
           <button
+            type="button"
             onClick={() => setActiveTab('crop')}
+            aria-current={effectiveTab === 'crop' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg ${
               effectiveTab === 'crop' ? 'text-emerald-900 font-bold' : 'text-stone-500'
             }`}
@@ -304,7 +306,9 @@ export default function App() {
 
         {allowedTabs.includes('livestock') && (
           <button
+            type="button"
             onClick={() => setActiveTab('livestock')}
+            aria-current={effectiveTab === 'livestock' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg ${
               effectiveTab === 'livestock' ? 'text-emerald-900 font-bold' : 'text-stone-500'
             }`}
@@ -315,7 +319,9 @@ export default function App() {
         )}
 
         <button
+          type="button"
           onClick={() => setActiveTab('weather-map')}
+          aria-current={effectiveTab === 'weather-map' ? 'page' : undefined}
           className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg ${
             effectiveTab === 'weather-map' ? 'text-emerald-900 font-bold' : 'text-stone-500'
           }`}
@@ -325,7 +331,9 @@ export default function App() {
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveTab('threats')}
+          aria-current={effectiveTab === 'threats' ? 'page' : undefined}
           className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg ${
             effectiveTab === 'threats' ? 'text-emerald-900 font-bold' : 'text-stone-500'
           }`}
@@ -335,7 +343,9 @@ export default function App() {
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveTab('community')}
+          aria-current={effectiveTab === 'community' ? 'page' : undefined}
           className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg ${
             effectiveTab === 'community' ? 'text-emerald-900 font-bold' : 'text-stone-500'
           }`}

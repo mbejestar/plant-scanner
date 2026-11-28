@@ -76,6 +76,8 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => onSelectTab('home')}
+          aria-label="Go to AgriGuard SA home"
+          aria-current={activeTab === 'home' ? 'page' : undefined}
           className="flex items-center gap-2.5 cursor-pointer text-left shrink-0"
         >
           <div className="w-8 h-8 rounded-lg bg-emerald-900 flex items-center justify-center text-emerald-200">
@@ -186,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Role-Filtered Navigation Tabs */}
-      <div className="border-t border-stone-200 bg-stone-50/70">
+      <nav aria-label="Primary navigation" className="border-t border-stone-200 bg-stone-50/70">
         <div className="max-w-6xl mx-auto px-2 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1.5">
           {allowedTabs.map((tabId) => {
             const meta = tabMeta[tabId];
@@ -195,6 +197,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={tabId}
                 type="button"
                 onClick={() => onSelectTab(tabId)}
+                aria-current={activeTab === tabId ? 'page' : undefined}
                 className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tabId
                     ? 'bg-emerald-900 text-white'
@@ -207,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({
             );
           })}
         </div>
-      </div>
+      </nav>
     </header>
   );
 };
